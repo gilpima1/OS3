@@ -1,0 +1,41 @@
+Cleaning project...
+Executing utility: make clean
+Executing 'make' in /mnt/c/Users/gilpi/OneDrive/Desktop/hw3wet/hw3wet/base
+Executing utility: make
+Cleaning project...
+Executing utility: make clean
+Executing 'make' in /mnt/c/Users/gilpi/OneDrive/Desktop/hw3wet/hw3wet/base
+Executing utility: make
+Build successful!
+Starting server with args: [9040, 9041]
+[DEBUG] Affinity set for PID 1166 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [22, 6574, 6575, 1, 1, 0]
+[DEBUG] Affinity set for PID 1169 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [6685, 1000, 6687, 1, 1, 0]
+[DEBUG] Affinity set for PID 1172 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [10118, 10119, 70000, 1, 1, 0]
+[DEBUG] Affinity set for PID 1175 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [7446, 7447, 7447, 1, 1, 0]
+[DEBUG] Affinity set for PID 1178 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [13650, 13651, 13652, 0, 1, 0]
+[DEBUG] Affinity set for PID 1181 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [12699, 12700, 12701, 65, 1, 0]
+[DEBUG] Affinity set for PID 1184 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [8804, 8805, 8806, 1, -1, 0]
+[DEBUG] Affinity set for PID 1187 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [8114, 8115, 8116, '2x', 1, 0]
+[DEBUG] Affinity set for PID 1190 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server with args: [6268, 6269, 6270, 1, 1, 0.5]
+[DEBUG] Affinity set for PID 1193 to cores {0, 1, 2, 3, 4, 5, 6, 7}
+Server exited as expected (Code: 1)
+Starting server: tcp 5922, add 5923, status 5924
+[DEBUG] Affinity set for PID 1196 to cores {0, 1, 2, 3, 4, 5, 6, 7}
