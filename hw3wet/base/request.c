@@ -138,7 +138,7 @@ void requestHandle(int fd, time_stats tm_stats, threads_stats t_stats, registry 
     int is_static = 0;
     struct stat sbuf;
     char buf[MAXLINE], method[MAXLINE], uri[MAXLINE], version[MAXLINE];
-    char filename[MAXLINE], cgiargs[MAXLINE], filetype[MAXLINE];
+    char filename[MAXLINE], cgiargs[MAXLINE], filetype[32];
     rio_t rio;
 
     void *body_content = NULL;
@@ -193,6 +193,7 @@ body_content = requestPrepareDynamic(filename, cgiargs, &body_len);
         }
     } else if (strcasecmp(method, "POST") == 0) {
         body_len = registry_read_all(reg, (char**)&body_content);
+        if (body_len < 0) app_error("registry_read_all failed");
 
         sprintf(resp_headers, "HTTP/1.0 200 OK\r\n");
         sprintf(resp_headers + strlen(resp_headers), "Server: OS-HW3 Web Server\r\n");

@@ -570,15 +570,44 @@ int Open_listenfd(int port)
  ****************************/
 
 /* $begin udp_open */
-int UDP_Open(int port)
-{
-//TODO
-}
-/* $end udp_open */
+int UDP_Open(int port) {
+    int fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+    if (fd < 0) {
+        return -1;
+    }
 
-int UDP_FillSockAddr(struct sockaddr_in *addr, char *hostname, int port)
-{
-//TODO
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    addr.sin_port = htons((uint16_t)port);
+
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+        int saved_errno = errno;
+        Close(fd);
+        errno = saved_errno;
+        return -1;
+    }
+
+    return fd;
+}
+
+int UDP_FillSockAddr(struct sockaddr_in *addr, char *hostname, int port) {
+    if (addr == NULL || hostname == NULL || port < 0 || port > 65535) {
+        return -1;
+    }
+
+    memset(addr, 0, sizeof(*addr));
+    addr->sin_family = AF_INET;
+    addr->sin_port = htons((uint16_t)port);
+
+    struct hostent *host = gethostbyname(hostname);
+    if (host == NULL || host->h_addrtype != AF_INET || host->h_length != sizeof(addr->sin_addr) || host->h_addr_list[0] == NULL) {
+        return -1;
+    }
+
+    addr->sin_addr = *(struct in_addr *)host->h_addr_list[0];
+    return 0;
 }
 
 int UDP_Write(int sd, struct sockaddr_in *addr, char *buffer, int n)
